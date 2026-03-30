@@ -1,0 +1,37 @@
+# Add config.ini to gitignore (contains sensitive information)
+config.ini
+
+# Shell scripts should be executable (track them)
+# *.sh files are included in git
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Captured images
+captured_images/*.jpg
+captured_images/*.jpeg
+captured_images/*.png
+
+# Upload queue
+upload_queue/queue.json
+
+# Logs
+logs/*.txt
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

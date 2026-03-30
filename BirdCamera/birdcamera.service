@@ -1,0 +1,16 @@
+[Unit]
+Description=BirdCamera Motion Detection Service
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/BirdCamera
+ExecStart=/home/pi/BirdCamera/venv/bin/python3 /home/pi/BirdCamera/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

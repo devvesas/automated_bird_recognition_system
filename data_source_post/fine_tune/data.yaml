@@ -1,0 +1,32 @@
+names:
+  0: Bluethroat
+  1: Bohemian Waxwing
+  2: Brambling
+  3: Common Chaffinch
+  4: Common Redstart
+  5: Common Rosefinch
+  6: Common Wood-Pigeon
+  7: Eurasian Blackbird
+  8: Eurasian Blue Tit
+  9: Eurasian Bullfinch
+  10: Eurasian Jackdaw
+  11: Eurasian Jay
+  12: Eurasian Magpie
+  13: Eurasian Siskin
+  14: Eurasian Tree Sparrow
+  15: European Goldfinch
+  16: European Greenfinch
+  17: European Robin
+  18: European Starling
+  19: Great Spotted Woodpecker
+  20: Great Tit
+  21: Hooded Crow
+  22: House Sparrow
+  23: Red Squirrel
+  24: Redpoll
+  25: White Wagtail
+  26: Willow Tit
+  27: Yellowhammer
+  28: __BAD_IMAGE__
+path: .
+train: train.txt

@@ -1,0 +1,49 @@
+FROM python:3.10-slim
+
+# ---- System dependencies ----
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git gcc g++ make \
+    curl ca-certificates gnupg \
+    libglib2.0-0 libsm6 libxext6 libxrender1 libgl1 \
+    unixodbc unixodbc-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# ---- Install Microsoft ODBC Driver 18 for SQL Server ----
+RUN curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg && \
+    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/debian/12/prod bookworm main" \
+        > /etc/apt/sources.list.d/mssql-release.list && \
+    apt-get update && \
+    ACCEPT_EULA=Y apt-get install -y --no-install-recommends msodbcsql18 && \
+    rm -rf /var/lib/apt/lists/*
+
+# ---- Python tooling ----
+# setuptools>=72 removed pkg_resources; pin below that for detectron2/torch compat
+RUN pip install --no-cache-dir -U pip "setuptools<72" wheel
+
+# ---- Pin numpy and Pillow for compatibility ----
+RUN pip install --no-cache-dir "numpy<2.0.0" "Pillow<10.0.0"
+
+# ---- CPU-only torch + torchvision (PIN!) ----
+RUN pip install --no-cache-dir \
+    torch==2.1.2 torchvision==0.16.2 \
+    --index-url https://download.pytorch.org/whl/cpu
+
+# ---- Detectron2 (CPU-safe, pinned) ----
+RUN pip install --no-cache-dir --no-build-isolation \
+    'git+https://github.com/facebookresearch/detectron2.git@v0.6'
+
+# ---- App dependencies ----
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# ---- App code ----
+WORKDIR /app
+COPY process_files.py /app/
+
+# ---- Runtime env ----
+ENV OMP_NUM_THREADS=1
+ENV MKL_NUM_THREADS=1
+ENV PYTHONUNBUFFERED=1
+
+# ---- Entry point ----
+CMD ["python", "process_files.py"]

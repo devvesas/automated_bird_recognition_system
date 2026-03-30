@@ -1,0 +1,19 @@
+# Azure SQL Database Management Dependencies
+
+# Azure SDK for Python
+azure-identity>=1.15.0
+azure-keyvault-secrets>=4.7.0
+
+# Database connectivity
+pyodbc>=5.0.0
+
+# Note: You also need to install ODBC Driver 18 for SQL Server
+# Download from: https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server
+# 
+# For Windows:
+#   Download and install from Microsoft website
+# 
+# For Linux:
+#   curl https://packages.microsoft.com/config/ubuntu/22.04/prod.list | sudo tee /etc/apt/sources.list.d/mssql-release.list
+#   sudo apt-get update
+#   sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18
